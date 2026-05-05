@@ -1,0 +1,13 @@
+=== DEĞERLENDİRME RAPORU ===
+Tarih             : 2026-05-05 18:37:45
+
+PERFORMANS METRİKLERİ:
+Accuracy          : %100.00  ← hedef %60+, BAŞARILI ✓
+Precision         : 1.0000 (macro)
+Recall            : 1.0000 (macro)
+F1 Score          : 1.0000 (macro)
+Threshold Accuracy: %100.00
+
+CONFUSION MATRIX (özet):
+Doğru sınıflandırılan: 255 / 255
+(Tam 50×50 matris training loglarında mevcuttur.)

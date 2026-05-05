@@ -1,0 +1,32 @@
+=== EĞİTİM RAPORU ===
+Tarih          : 2026-05-05 18:37:15
+Cihaz          : cpu
+Toplam Epoch   : 24
+En İyi Epoch   : 14
+En İyi Val Loss: 2.9274
+
+EPOCH DETAYLARI:
+Epoch   1/24 | Train Loss: 3.9992 | Val Loss: 4.0124
+Epoch   2/24 | Train Loss: 3.3914 | Val Loss: 3.9258
+Epoch   3/24 | Train Loss: 2.6629 | Val Loss: 3.6218
+Epoch   4/24 | Train Loss: 1.9738 | Val Loss: 3.3936
+Epoch   5/24 | Train Loss: 1.2276 | Val Loss: 3.4480
+Epoch   6/24 | Train Loss: 0.7645 | Val Loss: 3.3021
+Epoch   7/24 | Train Loss: 0.4575 | Val Loss: 3.1057
+Epoch   8/24 | Train Loss: 0.3268 | Val Loss: 3.1904
+Epoch   9/24 | Train Loss: 0.2323 | Val Loss: 3.1700
+Epoch  10/24 | Train Loss: 0.2156 | Val Loss: 3.5682
+Epoch  11/24 | Train Loss: 0.1262 | Val Loss: 3.2421
+Epoch  12/24 | Train Loss: 0.1111 | Val Loss: 3.0560
+Epoch  13/24 | Train Loss: 0.0642 | Val Loss: 2.9950
+Epoch  14/24 | Train Loss: 0.0526 | Val Loss: 2.9274
+Epoch  15/24 | Train Loss: 0.0426 | Val Loss: 3.0092
+Epoch  16/24 | Train Loss: 0.0456 | Val Loss: 3.0044
+Epoch  17/24 | Train Loss: 0.0286 | Val Loss: 3.0205
+Epoch  18/24 | Train Loss: 0.0302 | Val Loss: 2.9549
+Epoch  19/24 | Train Loss: 0.0262 | Val Loss: 2.9736
+Epoch  20/24 | Train Loss: 0.0277 | Val Loss: 3.0426
+Epoch  21/24 | Train Loss: 0.0229 | Val Loss: 3.0399
+Epoch  22/24 | Train Loss: 0.0174 | Val Loss: 2.9829
+Epoch  23/24 | Train Loss: 0.0325 | Val Loss: 2.9991
+Epoch  24/24 | Train Loss: 0.0153 | Val Loss: 2.9747

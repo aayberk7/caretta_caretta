@@ -1,0 +1,15 @@
+# Ağır dosyalar ve klasörler
+data/
+checkpoints/
+images/
+test/
+*.pth
+*.JPG
+*.jpg
+*.jpeg
+
+# Python gereksizleri
+__pycache__/
+*.pyc
+
+# Klasör isimlerini kendi klasör yapına göre kontrol et!

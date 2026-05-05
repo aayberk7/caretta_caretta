@@ -1,0 +1,16 @@
+# Caretta Caretta Re-Identification — Python Bağımlılıkları
+# Python >= 3.9 önerilir
+
+# --- Derin öğrenme çerçevesi ---
+torch>=2.0.0
+torchvision>=0.15.0       # EfficientNet-B0 ve transforms burada
+
+# --- Görüntü işleme ---
+Pillow>=9.0.0
+
+# --- Veri işleme ---
+pandas>=1.5.0
+numpy>=1.23.0
+
+# --- Makine öğrenmesi (KNN değerlendirme) ---
+scikit-learn>=1.2.0

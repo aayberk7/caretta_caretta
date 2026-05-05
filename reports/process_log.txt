@@ -1,0 +1,10 @@
+[2026-05-05 18:25:23] DataCollector — 300 görsel işlendi, 0 başarısız, 50 birey
+[2026-05-05 18:25:23] Preprocessor — Train: 50 birey | Val: 50 birey | Test: 50 birey
+[2026-05-05 18:37:15] IdentificationAgent — Eğitim tamamlandı. Epoch=24, BestEpoch=14, BestValLoss=2.9274
+[2026-05-05 18:37:45] EvaluatorAgent — Accuracy: %100.00 | F1: 1.0000 | BAŞARILI ✓2026-05-05 18:37:45 | ReportAgent                    | INFO     | [ReportAgent] _save_process_log — Process log yazıldı (4 satır)
+2026-05-05 18:37:45 | ReportAgent                    | INFO     | [ReportAgent] _save_design_decisions — design_decisions.md yazıldı
+2026-05-05 18:37:45 | core.orchestrator              | INFO     | === Pipeline zinciri tamamlandı ===
+2026-05-05 18:37:45 | main                           | INFO     | ============================================================
+2026-05-05 18:37:45 | main                           | INFO     |   Pipeline Tamamlandı
+2026-05-05 18:37:45 | main                           | INFO     |   Raporlar: reports/ dizininde
+2026-05-05 18:37:45 | main                           | INFO     | ============================================================

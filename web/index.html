@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caretta Caretta Kimlik Tanımlama</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0a1628; color: #e0f0ff; min-height: 100vh; }
+  header { background: linear-gradient(135deg, #0d3b6e, #1a6b5a); padding: 24px 40px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  header h1 { font-size: 1.6rem; font-weight: 700; }
+  header p { font-size: 0.85rem; opacity: 0.75; margin-top: 4px; }
+  .turtle-icon { font-size: 2.5rem; }
+  main { max-width: 800px; margin: 48px auto; padding: 0 24px; }
+  .upload-zone { border: 2px dashed #2a6496; border-radius: 16px; padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.3s; background: rgba(255,255,255,0.03); }
+  .upload-zone:hover, .upload-zone.drag-over { border-color: #4fc3f7; background: rgba(79,195,247,0.07); }
+  .upload-zone p { margin-top: 12px; opacity: 0.6; font-size: 0.9rem; }
+  .upload-zone .icon { font-size: 3rem; }
+  #preview { max-width: 320px; max-height: 240px; border-radius: 12px; margin: 20px auto; display: none; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+  .btn { background: linear-gradient(135deg, #1a6b5a, #2196f3); color: white; border: none; padding: 14px 40px; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; display: block; margin: 24px auto 0; transition: transform 0.2s, box-shadow 0.2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(33,150,243,0.4); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .results { margin-top: 40px; display: none; }
+  .results h2 { font-size: 1.2rem; margin-bottom: 20px; opacity: 0.8; }
+  .result-card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 18px 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 20px; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s; }
+  .result-card:hover { transform: translateX(4px); }
+  .result-card.top { border-color: #4fc3f7; background: rgba(79,195,247,0.08); }
+  .rank { font-size: 1.5rem; font-weight: 800; width: 32px; text-align: center; }
+  .rank.gold { color: #ffd700; }
+  .rank.silver { color: #c0c0c0; }
+  .rank.bronze { color: #cd7f32; }
+  .info { flex: 1; }
+  .info .name { font-weight: 700; font-size: 1.05rem; }
+  .info .sub { font-size: 0.8rem; opacity: 0.55; margin-top: 2px; }
+  .bar-wrap { width: 180px; }
+  .bar-bg { background: rgba(255,255,255,0.1); border-radius: 8px; height: 8px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, #1a6b5a, #4fc3f7); transition: width 0.8s ease; }
+  .pct { font-weight: 700; font-size: 1.1rem; color: #4fc3f7; text-align: right; margin-top: 4px; }
+  .loading { text-align: center; padding: 32px; display: none; }
+  .spinner { width: 40px; height: 40px; border: 3px solid rgba(79,195,247,0.2); border-top-color: #4fc3f7; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badge { background: #4fc3f7; color: #0a1628; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="turtle-icon">🐢</div>
+  <div>
+    <h1>Caretta Caretta Kimlik Tanımlama</h1>
+    <p>Yüz leke deseni analizi ile bireysel kimlik tespiti · GAiA-TECH</p>
+  </div>
+</header>
+<main>
+  <div class="upload-zone" id="dropZone">
+    <div class="icon">📷</div>
+    <h3 style="margin-top:12px">Kaplumbağa Görseli Yükle</h3>
+    <p>Sürükle bırak veya tıkla · JPG, PNG desteklenir</p>
+    <input type="file" id="fileInput" accept="image/*" style="display:none">
+  </div>
+  <img id="preview">
+  <button class="btn" id="analyzeBtn" disabled>🔍 Kimliği Tanımla</button>
+  <div class="loading" id="loading">
+    <div class="spinner"></div>
+    <p>Analiz ediliyor...</p>
+  </div>
+  <div class="results" id="results">
+    <h2>📊 Tanımlama Sonuçları</h2>
+    <div id="resultCards"></div>
+  </div>
+</main>
+<script>
+  const drop = document.getElementById('dropZone');
+  const input = document.getElementById('fileInput');
+  const preview = document.getElementById('preview');
+  const btn = document.getElementById('analyzeBtn');
+  const loading = document.getElementById('loading');
+  const results = document.getElementById('results');
+  const cards = document.getElementById('resultCards');
+  let selectedFile = null;
+
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('drag-over'); handleFile(e.dataTransfer.files[0]); });
+  input.addEventListener('change', e => handleFile(e.target.files[0]));
+
+  function handleFile(file) {
+    if (!file) return;
+    selectedFile = file;
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+    reader.readAsDataURL(file);
+    btn.disabled = false;
+    results.style.display = 'none';
+  }
+
+  btn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    btn.disabled = true;
+    loading.style.display = 'block';
+    results.style.display = 'none';
+
+    const form = new FormData();
+    form.append('file', selectedFile);
+
+    try {
+      const res = await fetch('/predict', { method: 'POST', body: form });
+      const data = await res.json();
+      showResults(data.results);
+    } catch(e) {
+      alert('Hata: ' + e.message);
+    } finally {
+      loading.style.display = 'none';
+      btn.disabled = false;
+    }
+  });
+
+  function showResults(items) {
+    const ranks = ['gold','silver','bronze'];
+    const medals = ['🥇','🥈','🥉'];
+    cards.innerHTML = items.map((r, i) => `
+      <div class="result-card ${i===0?'top':''}">
+        <div class="rank ${ranks[i]}">${medals[i]}</div>
+        <div class="info">
+          <div class="name">Kaplumbağa #${r.turtle_id} ${i===0?'<span class="badge">EN YAKIN EŞLEŞİM</span>':''}</div>
+          <div class="sub">Birey ID: ${r.turtle_id}</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-bg"><div class="bar-fill" style="width:${r.similarity}%"></div></div>
+          <div class="pct">${r.similarity}%</div>
+        </div>
+      </div>
+    `).join('');
+    results.style.display = 'block';
+  }
+</script>
+</body>
+</html>
